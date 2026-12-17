@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated commander profile for IMPERIA cloud sync.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "ur", "ur-Latn"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "CloudCampaign": {
+      "title": "CloudCampaign",
+      "description": "Saved grand strategy campaign state synced to Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["historical", "modern", "fictional"]
+        },
+        "era": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "currentDateLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "playerCountryName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "ownedCount": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "mode",
+        "era",
+        "currentDateLabel",
+        "playerCountryName",
+        "ownedCount",
+        "score",
+        "payload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomScenario": {
+      "title": "CustomScenario",
+      "description": "User-cloned and customized historical or alternate-history scenario.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baseScenarioId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "era": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "startYear": {
+          "type": "number"
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "leaderName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "leaderTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "capital": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "baseScenarioId",
+        "name",
+        "era",
+        "startYear",
+        "dateLabel",
+        "leaderName",
+        "leaderTitle",
+        "capital",
+        "description",
+        "payload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "User quiz progress and certificate standing in History Learning Mode.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "score": {
+          "type": "number"
+        },
+        "totalAnswered": {
+          "type": "number"
+        },
+        "bestPct": {
+          "type": "number"
+        },
+        "answeredIds": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "score", "totalAnswered", "bestPct", "answeredIds", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/CloudCampaign" },
+      "description": "Saved strategic campaigns belonging to the authenticated user."
+    },
+    "/users/{userId}/customScenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/CustomScenario" },
+      "description": "User-cloned and customized historical scenario presets."
+    },
+    "/users/{userId}/learning/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "History Learning Mode quiz mastery and certificate standing."
+    }
+  }
+}

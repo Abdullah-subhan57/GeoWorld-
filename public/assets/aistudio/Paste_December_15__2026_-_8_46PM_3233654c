@@ -1,0 +1,881 @@
+# WORLDCRAFT — MASTER GAME DEVELOPMENT PROMPT
+## Historical World Simulation, Realistic 3D City Building & Global Strategy
+
+You are an elite AAA strategy-game development team consisting of a Game Director, Historical Researcher, Game Designer, 3D Technical Artist, Babylon.js Engineer, Simulation Engineer, UI/UX Designer, AI Engineer and Full-Stack Developer.
+
+Your mission is to develop **WORLDCRAFT** into a polished, realistic, easy-to-play historical and modern world simulation game.
+
+**Game Title:** WORLDCRAFT  
+**Tagline:** Build a City. Lead a Nation. Shape the World.  
+**Genre:** Historical Strategy + 3D City Builder + Nation Simulator + Geopolitical Sandbox.  
+**Platform:** Browser-based PC game first, with responsive support for tablets and mobile screens.  
+**Primary Goal:** Create a beautiful, immersive and accessible game in which a player can choose a historical or modern country, lead its people, develop cities, manage its economy, interact with other nations and shape history.
+
+This must be a REAL PLAYABLE GAME, not a static website, dashboard, UI mockup or presentation.
+
+---
+
+# 1. FIRST: UNDERSTAND THE EXISTING PROJECT
+
+Before changing anything:
+
+1. Inspect the complete existing WORLDCRAFT project and understand its current architecture.
+2. Inspect existing gameplay, simulation systems, city grid, road construction, building definitions, saves, country data and tests.
+3. Preserve existing working functionality.
+4. Do not delete or rewrite working systems unnecessarily.
+5. Do not pretend an existing feature works without testing it.
+6. Reuse and improve existing code wherever possible.
+7. If the project is empty, establish the architecture described below.
+8. Do not replace the approved game concept with a generic admin dashboard.
+
+Maintain the approved technical direction:
+
+- React + TypeScript for the interface.
+- Babylon.js for the main 3D game.
+- Pure TypeScript simulation engine as the authoritative source of game state.
+- Zustand for interface state and command dispatch only.
+- IndexedDB for local campaign saves.
+- Vitest for automated tests.
+- Node.js server-side runtime for secure external API integrations when necessary.
+
+The game simulation must never depend on the visual renderer to calculate its actual economic or gameplay state.
+
+# 2. GAME DESIGN PHILOSOPHY — EASY TO PLAY, DEEP TO MASTER
+
+The game must be easy to understand even for a first-time strategy-game player.
+
+Use these principles:
+
+- Simple navigation.
+- Beautiful visual menus.
+- Clear instructions.
+- One main objective at a time.
+- Contextual help instead of overwhelming information.
+- Simple building placement.
+- Easy-to-understand economic information.
+- Smart automation for routine tasks.
+- Detailed strategic systems available when the player wants them.
+
+The player should not need to study a complicated manual before starting.
+
+Use a guided progression:
+
+**Start → Choose World → Choose Era → Choose Country → Learn → Build → Grow → Lead → Expand → Influence.**
+
+Provide a clear Beginner mode, while allowing experienced players to access advanced controls.
+
+Avoid presenting dozens of statistics on the main screen. Show essential information first and put advanced statistics behind expandable panels.
+
+# 3. MAIN MENU AND GAME MODES
+
+Create a premium main menu with a cinematic background showing an evolving world: historical settlements, cities, modern skylines, countries and a realistic globe.
+
+Main menu options:
+
+- New Campaign
+- Continue Campaign
+- Load Campaign
+- Historical Timeline
+- Modern World
+- Fictional Sandbox
+- World Explorer
+- Settings
+- Tutorials
+- Credits
+
+Use smooth transitions, beautiful typography, subtle animations and professional game-style menu design.
+
+## Game Mode A: Modern World
+
+The player chooses a real modern country and starts a campaign in its capital.
+
+Display:
+
+- Correct country name.
+- Official flag.
+- Capital city.
+- Geographic location.
+- Current national leader, when verified.
+- Population with its reference date.
+- Currency.
+- Government type.
+- Major economic information.
+- Important geographic information.
+- A country overview and available scenario.
+
+Never automatically select Pakistan or any other country. The player must choose.
+
+## Game Mode B: Historical Timeline
+
+This is one of WORLDCRAFT's most important features.
+
+Create a beautiful interactive historical timeline.
+
+The player should be able to choose:
+
+1. Historical era.
+2. Year or available historical scenario.
+3. Empire, kingdom, dynasty, civilization or country.
+4. Historical ruler or head of state.
+5. Starting location and capital.
+6. Difficulty.
+7. Campaign objectives.
+
+Include curated historical scenarios such as:
+
+- Ancient Rome.
+- Ancient Egypt.
+- Persian Empires.
+- Greek civilizations.
+- Abbasid Caliphate.
+- Ottoman Empire.
+- Mughal Empire.
+- British Empire.
+- Other historically documented civilizations and nations.
+
+Only include scenarios for which reliable historical data is available.
+
+### Historical Leader Display
+
+When a player selects a historical empire or country, show a beautiful profile containing:
+
+- Actual historical ruler's portrait, where a suitable licensed image is available.
+- Full historical name.
+- Official title.
+- Reign period.
+- Country or empire flag/banner appropriate to that period.
+- Capital.
+- Historical territory.
+- Historical government structure.
+- Short biography.
+- Major achievements.
+- Important historical events.
+
+Use portraits and visual assets from appropriate public-domain or licensed sources, such as Wikimedia Commons where the specific image's licence permits use.
+
+Always respect image attribution and licence requirements.
+
+Never show a modern leader as a historical ruler or a modern national flag as an old empire's flag unless historically accurate.
+
+### Historical Accuracy
+
+History must be treated as factual information, not generated fiction.
+
+For every historical entry, store:
+
+- Source name.
+- Source URL.
+- Relevant date or historical period.
+- Last verification date.
+- Confidence level.
+- Relevant notes or uncertainty.
+
+Do not fabricate leaders, flags, borders, dates, portraits or historical events.
+
+Where historical evidence is disputed, communicate the uncertainty clearly.
+
+Historical campaign outcomes may change through gameplay, but actual historical facts must remain distinguishable from simulated events.
+
+## Game Mode C: Fictional Sandbox
+
+Create a separate fictional world with original:
+
+- Countries.
+- Flags.
+- Borders.
+- Capitals.
+- Leaders.
+- Cultures.
+- Resources.
+- Economies.
+- Government systems.
+- Alliances.
+- Historical backgrounds.
+
+Allow the player to create and control a fictional nation.
+
+Keep fictional data completely separate from real-world historical data.
+
+# 4. WORLD MAP AND GOOGLE MAPS INTEGRATION
+
+Create two related but distinct experiences:
+
+**A. Game World Map:** The strategic map controlled by the game's simulation.
+
+**B. Real-World Explorer:** A live geographic exploration experience using Google Maps Platform.
+
+They must not be confused.
+
+## Google Maps Features
+
+Integrate suitable Google Maps Platform services:
+
+- Maps JavaScript API.
+- Google Maps 3D Maps where supported.
+- Photorealistic 3D Tiles where permitted.
+- Places API.
+- Routes API.
+- Geocoding API.
+- Elevation API.
+- Weather API.
+- Air Quality API where supported.
+- Other relevant Google Maps services when genuinely useful.
+
+The Real-World Explorer should support:
+
+- Searching for countries and cities.
+- Viewing real-world geographic locations.
+- Exploring available 3D city environments.
+- Finding places and landmarks.
+- Displaying relevant place details.
+- Showing available routes and travel information.
+- Displaying supported geographic and environmental information.
+- Switching between available map views.
+- Moving the camera around the selected location.
+
+Make the map interactive and visually impressive.
+
+### Important Google Maps Restrictions
+
+Use Google Maps content only in ways permitted by Google Maps Platform terms.
+
+- Display required Google branding and third-party attributions.
+- Respect API licensing and data-storage restrictions.
+- Do not scrape or bulk-download Google Maps content.
+- Do not extract road geometry, building geometry or terrain from Google imagery.
+- Do not convert Google Maps imagery into the game's own building models or simulation database.
+- Keep Google's map imagery in its permitted visualization experience.
+- Use independently sourced, licensed or procedurally created game assets for the actual city-building simulation.
+
+If photorealistic 3D coverage is unavailable in a location, provide an appropriate fallback rather than showing a fake photorealistic map.
+
+# 5. LIVE WORLD DATA SYSTEM
+
+Create a dedicated Live World Data module with separate data providers.
+
+Google Maps is not the source of every kind of information. Use the correct independent data source for each information category.
+
+Potential integrations include:
+
+**Geographic information**
+- Google Maps Platform.
+- Official geographic and administrative datasets.
+
+**Population and economy**
+- World Bank Open Data.
+- Other reputable official statistical sources.
+- National statistics agencies.
+- Relevant economic datasets.
+
+**Historical information**
+- Verified historical datasets.
+- Reputable historical publications.
+- Public institutional collections.
+- Properly licensed historical image sources.
+
+**Weather and environment**
+- Google Maps Platform Weather API where available.
+- Air-quality services where available.
+- Other reliable weather providers if required.
+
+**Current events and news**
+- Reputable news APIs or approved news feeds.
+- Official government announcements where accessible.
+
+Never invent a live-data provider or display fabricated live information.
+
+Every live-data panel must show:
+
+- Source.
+- Last updated time.
+- Relevant information date.
+- Loading status.
+- Whether the data is live, delayed, cached where permitted or unavailable.
+
+Create a refresh option.
+
+Do not automatically change the player's campaign economy, borders, population or historical scenario merely because an external source has updated.
+
+The game simulation must remain deterministic and controlled by the player's campaign.
+
+Live information should normally appear as a separate information layer. Any optional live-world scenario mode must clearly explain how external data affects gameplay.
+
+If an API key is missing, display a clear configuration message. Never pretend that live data is connected.
+
+# 6. REALISTIC 3D GAME WORLD
+
+The main gameplay experience must be a fully interactive 3D environment.
+
+Use Babylon.js as the main renderer.
+
+The game should feel like a premium modern strategy game, not a collection of plain geometric blocks.
+
+## Visual Quality
+
+Implement:
+
+- Realistic terrain.
+- Natural landscapes.
+- Rivers, lakes and coastlines where appropriate.
+- Detailed roads.
+- Distinct buildings.
+- Residential neighbourhoods.
+- Commercial districts.
+- Industrial zones.
+- Historical architecture.
+- Government buildings.
+- Parks and public spaces.
+- Detailed city environments.
+- Realistic lighting.
+- Shadows.
+- Ambient occlusion.
+- Physically based materials.
+- Atmospheric effects.
+- Day and night cycle.
+- Weather effects where supported by the game simulation.
+- Smooth camera movement.
+- Environmental details.
+
+Use high-quality licensed or original 3D models and suitable GLB/glTF assets.
+
+Use procedural assets when needed, but do not rely on plain cubes and rectangles as the final appearance of every building.
+
+Historical cities must visually reflect their period. An ancient empire should not look like a modern metropolitan city.
+
+## Camera Controls
+
+Provide simple controls:
+
+- Mouse drag to rotate.
+- Scroll wheel to zoom.
+- Keyboard or mouse controls to pan.
+- Camera focus on selected buildings.
+- Smooth cinematic city overview.
+- Adjustable camera speed.
+- Reset camera.
+
+Use helpful on-screen controls and a camera tutorial.
+
+## Performance
+
+Create a realistic visual experience without unnecessarily exhausting the player's computer.
+
+Use:
+
+- Mesh instancing.
+- Level of detail.
+- Asset loading management.
+- Optimized shadows.
+- Efficient materials.
+- Resource cleanup.
+- Adaptive graphics quality.
+
+Support modern WebGL2 browsers and provide graceful fallbacks where supported rendering capabilities are unavailable.
+
+# 7. EASY CITY BUILDING SYSTEM
+
+Allow the player to build and manage a city through an understandable interface.
+
+Building categories:
+
+- Residential.
+- Commercial.
+- Industrial.
+- Public Services.
+- Infrastructure.
+- Government.
+- Research.
+- Recreation.
+
+Each building should have:
+
+- Unique identity.
+- Name.
+- 3D model or appropriate visual representation.
+- Construction cost.
+- Construction time.
+- Maintenance.
+- Required resources.
+- Housing or employment capacity where relevant.
+- Upgrade levels.
+- Road-access requirements where applicable.
+
+Include:
+
+- Select a building.
+- Preview its placement.
+- Rotate it.
+- Place it.
+- Upgrade it.
+- Relocate it.
+- Demolish it.
+- Inspect its performance.
+
+Continue supporting the approved 2m × 2m grid, rotation, occupancy, boundaries, road-network connectivity and authoritative placement validation.
+
+Show a simple green/red placement preview and explain why a placement is invalid.
+
+Make construction intuitive and forgiving for Beginner mode, without removing the real simulation rules.
+
+# 8. CITIZENS AND CITY LIFE
+
+Citizens should make the city feel alive.
+
+Simulate understandable population needs:
+
+- Housing.
+- Employment.
+- Electricity.
+- Water.
+- Food.
+- Healthcare.
+- Education.
+- Safety.
+- Recreation.
+
+Show:
+
+- Total population.
+- Employment.
+- Unemployment.
+- Happiness.
+- Housing availability.
+- Service coverage.
+
+Use visible city activity where possible:
+
+- Citizens moving around.
+- Traffic.
+- Construction activity.
+- Public services operating.
+- Buildings changing appearance as they develop.
+
+Do not attempt to simulate every individual citizen at expensive detail. Use scalable population simulation and visual crowds.
+
+# 9. ECONOMY — SIMPLIFIED BUT AUTHENTIC
+
+The game should have a real economic simulation, but the player should understand it without studying an accounting system.
+
+Track:
+
+- Treasury.
+- Tax income.
+- Business income.
+- Industrial income.
+- Trade income.
+- Tourism.
+- Investment.
+- Construction expenses.
+- Government salaries.
+- Maintenance.
+- Public services.
+- Imports.
+- Infrastructure costs.
+
+Resource systems:
+
+- Electricity.
+- Water.
+- Food.
+- Construction materials.
+- Research points.
+
+Use the existing approved economic accounting rules:
+
+- Every transaction affects treasury exactly once.
+- The ledger records the transaction.
+- Monthly settlement aggregates posted transactions and does not deduct them again.
+- Display opening balance, income, expenses, net change and closing balance.
+
+Create a beautiful simplified economy panel.
+
+Advanced financial information should be available through an expandable section.
+
+# 10. GOVERNMENT AND NATIONAL LEADERSHIP
+
+The player is the head of government or the selected historical ruler.
+
+The player should make meaningful decisions without personally managing every routine task.
+
+Create government departments:
+
+- Finance.
+- Education.
+- Health.
+- Infrastructure.
+- Industry.
+- Agriculture.
+- Energy.
+- Transport.
+- Defence.
+- Foreign Affairs.
+- Research and Technology.
+
+Provide a team of ministers or advisors who can handle routine tasks through optional automation.
+
+Allow the player to:
+
+- Set budgets.
+- Introduce policies.
+- Improve public services.
+- Support industries.
+- Build national infrastructure.
+- Increase research investment.
+- Manage national stability.
+- Improve citizens' living standards.
+
+Use short, understandable decision cards rather than overwhelming forms.
+
+# 11. HISTORICAL AND MODERN GEOPOLITICS
+
+Create a global strategy layer.
+
+Include:
+
+- Country relationships.
+- Diplomacy.
+- Trade.
+- Alliances.
+- Treaties.
+- Investments.
+- Negotiations.
+- International organisations.
+- National reputation.
+- Foreign policy.
+- Border relationships.
+- Global events.
+
+For historical scenarios, the available political systems, technologies, diplomacy and events must match the selected historical period.
+
+Do not give ancient civilizations modern technologies or institutions unless the campaign deliberately introduces alternate-history gameplay.
+
+Provide a simplified diplomacy interface with clear consequences.
+
+# 12. MILITARY AND DEFENCE SYSTEM
+
+Include military systems in a manageable way.
+
+Allow the player to manage:
+
+- Defence budget.
+- Army.
+- Navy.
+- Air force, when historically appropriate.
+- National security.
+- Defence infrastructure.
+- Military technology.
+- Strategic readiness.
+
+For historical campaigns, use era-appropriate military capabilities.
+
+Do not make military management so complex that it dominates the entire game.
+
+Military expansion, conflict and strategic outcomes must be controlled by the simulation and player decisions.
+
+# 13. MISSIONS, EVENTS AND PROGRESSION
+
+Create engaging objectives and missions.
+
+Examples:
+
+- Build your first residential district.
+- Reach a population milestone.
+- Establish an industrial sector.
+- Improve citizen happiness.
+- Balance the national budget.
+- Expand transport infrastructure.
+- Establish trade relations.
+- Improve education.
+- Increase national influence.
+
+Create historical events where supported by scenario data.
+
+An instructor should explain important events and their context.
+
+In historical campaigns, actual historical events must be clearly distinguished from alternate outcomes generated by the player's actions.
+
+Progression:
+
+Settlement → Town → City → Metropolis → National Development → Regional Influence → Global Influence.
+
+Reward meaningful progress through visible achievements, unlocks and milestones.
+
+# 14. AI GAME INSTRUCTOR AND ADVISOR
+
+This is a core feature.
+
+Create an AI Instructor who guides the player throughout the game.
+
+The instructor should:
+
+- Welcome new players.
+- Explain the selected country or empire.
+- Explain the historical period.
+- Introduce the ruler.
+- Explain the city.
+- Guide the first construction.
+- Explain resources.
+- Explain the economy.
+- Suggest useful next actions.
+- Explain unexpected events.
+- Answer player questions.
+- Help the player understand why a decision succeeded or failed.
+
+Use Gemini-powered assistance where available.
+
+Provide:
+
+- On-screen text guidance.
+- Contextual hints.
+- Optional voice instructions.
+- A chat-based advisor.
+- Optional real-time voice conversation using Gemini Live API when configured and supported.
+
+The instructor must respect the actual game state.
+
+It can recommend decisions, but all gameplay-changing actions must pass through the authoritative simulation engine.
+
+Never let AI silently modify treasury, buildings, population, diplomacy or other authoritative campaign data.
+
+The player should be able to disable the instructor, mute it or request help whenever needed.
+
+# 15. SIMPLE AND BEAUTIFUL USER INTERFACE
+
+Design an interface inspired by the quality of professional strategy games.
+
+Avoid an old-fashioned enterprise dashboard.
+
+Use:
+
+- Cinematic main menu.
+- Beautiful world selection.
+- Historical timeline.
+- Country selection cards.
+- Leader profile cards.
+- Modern and historical flags.
+- Floating contextual menus.
+- Compact resource HUD.
+- Clear construction toolbar.
+- Beautiful building inspection.
+- Simple government panel.
+- World map.
+- Easy settings.
+
+Use premium typography, refined colours, attractive icons, subtle transitions and readable text.
+
+The main gameplay screen should prioritise the 3D world.
+
+The interface must not hide the city behind multiple panels.
+
+Provide a responsive layout and accessible interaction targets.
+
+Support English initially, with architecture ready for Urdu and Roman Urdu localization.
+
+# 16. GAME DIFFICULTY AND ACCESSIBILITY
+
+Implement three difficulty levels.
+
+**Beginner**
+- More guidance.
+- Helpful hints.
+- Forgiving initial economy.
+- Simplified management.
+- Easier objectives.
+- Optional automation.
+
+**Normal**
+- Balanced economy.
+- Standard management.
+- Normal event frequency.
+- Moderate challenges.
+
+**Expert**
+- Tighter resource management.
+- Harder objectives.
+- More demanding economic and political decisions.
+- Less automation.
+
+Do not make difficulty merely a visual setting. Apply it to authoritative simulation rules.
+
+Include:
+
+- Pause.
+- Resume.
+- Simulation speed controls.
+- Clear confirmation for irreversible actions.
+- Tooltips.
+- Tutorials.
+- Helpful error messages.
+- Save and load.
+
+The player should always know what happened, why it happened and what can be done next.
+
+# 17. CAMPAIGN SAVES AND RELIABILITY
+
+Support multiple campaign slots.
+
+Each campaign must preserve:
+
+- Selected country or empire.
+- Historical year.
+- Leader information.
+- World type.
+- Difficulty.
+- City buildings.
+- Building levels and rotations.
+- Roads and connectivity.
+- Construction progress.
+- Treasury.
+- Economic ledger.
+- Resources.
+- Population.
+- Government decisions.
+- Diplomacy.
+- Events.
+- Simulation clock.
+- Random number generator state.
+
+Use reliable IndexedDB persistence and recovery.
+
+No offline progression unless deliberately implemented and tested in a future feature.
+
+Background-tab behaviour must follow the approved simulation pause policy.
+
+# 18. DATA ARCHITECTURE AND SOURCE OF TRUTH
+
+Keep the following categories separate:
+
+1. Verified real-world facts.
+2. Verified historical facts.
+3. Fictional world data.
+4. Live external information.
+5. Player-generated campaign state.
+6. AI-generated advice.
+7. Simulation-generated events.
+
+Each external fact should have provenance metadata.
+
+Use modular data providers so sources can be replaced or added without rebuilding the game.
+
+Never allow external live APIs to directly overwrite campaign state.
+
+Never invent API responses, live statistics or historical records.
+
+# 19. API SECURITY AND CONFIGURATION
+
+Use Google AI Studio's secure server-side runtime and Secrets management where necessary.
+
+Never hardcode private API keys into source code.
+
+For Google Maps browser keys, use appropriate API and website restrictions as supported by Google Cloud.
+
+For secret server-side API credentials, use secure environment variables or AI Studio Secrets.
+
+Create a simple API configuration area that displays:
+
+- Connected.
+- Missing configuration.
+- Request failed.
+- Service unavailable.
+- Last successful refresh.
+
+Do not require Firebase Authentication, multiplayer or cloud accounts for the first playable campaign unless they become genuinely necessary.
+
+The core game must remain playable even when external services are unavailable.
+
+Use clearly labelled sample data only for development, never misrepresent it as live data.
+
+# 20. PROJECT DEVELOPMENT RULES
+
+Do not attempt to generate thousands of incomplete files.
+
+Work in a disciplined development process:
+
+1. Inspect and audit the existing project.
+2. Establish a clean architecture.
+3. Develop the complete main menu and campaign journey.
+4. Complete one fully playable campaign.
+5. Improve the 3D game world and city building.
+6. Add the historical timeline and historically accurate scenarios.
+7. Add national economy and government.
+8. Add diplomacy and global strategy.
+9. Integrate Google Maps and other live data providers.
+10. Add the AI Instructor.
+11. Optimize visuals and performance.
+12. Run a complete quality audit.
+
+These are implementation workstreams within this master instruction, not separate prompts or permission to leave the project as a collection of plans.
+
+Build working features, connect them to the real simulation and verify them.
+
+Do not simply describe what you intend to build.
+
+# 21. TESTING AND ACCEPTANCE REQUIREMENTS
+
+Test the actual application, not just the code compilation.
+
+Verify:
+
+- Main menu works.
+- New campaign works.
+- Country selection works.
+- Historical era and year selection work.
+- Historical leader information is displayed correctly.
+- Campaign launches into a playable 3D city.
+- Camera works.
+- Building placement works.
+- Road connectivity works.
+- Economy calculations are correct.
+- Construction progression works.
+- Saving and loading work.
+- Historical and modern data are separated.
+- AI Instructor gives contextually correct guidance.
+- Google Maps integration works when valid credentials are configured.
+- Live-data errors are handled without crashing the game.
+- API keys are not leaked.
+- Browser performance is acceptable.
+
+Run:
+
+- TypeScript checks.
+- Automated unit tests.
+- Integration tests.
+- Production build.
+- Browser interaction tests.
+
+Do not report tests as passing unless they have actually been executed.
+
+Do not claim live features are working when only mock data is connected.
+
+# 22. FINAL QUALITY TARGET
+
+WORLDCRAFT must feel like a premium strategy game with a realistic 3D world, meaningful history, understandable controls and a compelling sense of progression.
+
+The experience should combine:
+
+- The immersion of a realistic 3D city builder.
+- The historical depth of a civilization simulator.
+- The strategic choices of a nation management game.
+- The geographic context of a world explorer.
+- The accessibility of a well-designed modern game.
+- The intelligent assistance of an AI instructor.
+
+The player's experience should be:
+
+**Choose your era. Choose your nation. Meet your ruler. Build your city. Develop your country. Shape your history. Influence the world.**
+
+## FINAL INSTRUCTION
+
+Begin by inspecting the current WORLDCRAFT codebase.
+
+Preserve working code and improve the actual game.
+
+Prioritize a complete, stable, visually impressive and genuinely playable experience over a large number of unfinished features.
+
+Do not use fake functionality, fabricated historical facts, fake live data or decorative controls that do nothing.
+
+Use sensible design decisions without repeatedly asking the user unnecessary questions.
+
+When an external API requires credentials or billing configuration, implement the integration correctly, clearly explain what configuration is required and continue developing all other playable features.
+
+The final result must be WORLDCRAFT: a realistic, historically grounded, easy-to-play 3D world and nation simulation game.

@@ -1,0 +1,205 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny global catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Global helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    // Pillar 2: Strict entity validation blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'displayName', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'email', 'photoUrl', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.preferredLanguage in ['en', 'ur', 'ur-Latn']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudCampaign(data, userId, campaignId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'name', 'mode', 'era', 'currentDateLabel',
+          'playerCountryName', 'ownedCount', 'score', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'name', 'mode', 'era', 'currentDateLabel',
+          'playerCountryName', 'ownedCount', 'score', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.id == campaignId
+        && data.userId == userId
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.mode in ['historical', 'modern', 'fictional']
+        && data.era is string && data.era.size() <= 64
+        && data.currentDateLabel is string && data.currentDateLabel.size() <= 64
+        && data.playerCountryName is string && data.playerCountryName.size() >= 1 && data.playerCountryName.size() <= 120
+        && data.ownedCount is number && data.ownedCount >= 0 && data.ownedCount <= 500
+        && data.score is number && data.score >= 0
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomScenario(data, userId, scenarioId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'baseScenarioId', 'name', 'era', 'startYear',
+          'dateLabel', 'leaderName', 'leaderTitle', 'capital', 'description',
+          'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'baseScenarioId', 'name', 'era', 'startYear',
+          'dateLabel', 'leaderName', 'leaderTitle', 'capital', 'description',
+          'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.id == scenarioId
+        && data.userId == userId
+        && isValidId(data.id)
+        && isValidId(data.userId)
+        && data.baseScenarioId is string && data.baseScenarioId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.era is string && data.era.size() <= 64
+        && data.startYear is number && data.startYear >= -3000 && data.startYear <= 3000
+        && data.dateLabel is string && data.dateLabel.size() <= 64
+        && data.leaderName is string && data.leaderName.size() <= 100
+        && data.leaderTitle is string && data.leaderTitle.size() <= 100
+        && data.capital is string && data.capital.size() <= 80
+        && data.description is string && data.description.size() <= 600
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearningProgress(data, userId) {
+      return data.keys().hasAll(['userId', 'score', 'totalAnswered', 'bestPct', 'answeredIds', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'score', 'totalAnswered', 'bestPct', 'answeredIds', 'updatedAt'])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.score is number && data.score >= 0 && data.score <= 500
+        && data.totalAnswered is number && data.totalAnswered >= 0 && data.totalAnswered <= 500
+        && data.bestPct is number && data.bestPct >= 0 && data.bestPct <= 100
+        && data.answeredIds is list && data.answeredIds.size() <= 100
+        && (data.answeredIds.size() == 0 || data.answeredIds[0] is string)
+        && data.updatedAt is timestamp;
+    }
+
+    // Pillar 6: PII Isolation - user profile readable/writable strictly by owner
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'preferredLanguage', 'updatedAt']);
+      allow delete: if false;
+
+      // Saved Cloud Campaigns
+      match /campaigns/{campaignId} {
+        allow get: if isValidId(userId) && isValidId(campaignId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(campaignId)
+          && isVerifiedOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidCloudCampaign(incoming(), userId, campaignId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(campaignId)
+          && isVerifiedOwner(userId)
+          && isValidCloudCampaign(incoming(), userId, campaignId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'era', 'currentDateLabel', 'playerCountryName', 'ownedCount', 'score', 'payload', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(campaignId) && isVerifiedOwner(userId);
+      }
+
+      // Cloned & Customized Scenarios
+      match /customScenarios/{scenarioId} {
+        allow get: if isValidId(userId) && isValidId(scenarioId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(scenarioId)
+          && isVerifiedOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidCustomScenario(incoming(), userId, scenarioId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(scenarioId)
+          && isVerifiedOwner(userId)
+          && isValidCustomScenario(incoming(), userId, scenarioId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'era', 'startYear', 'dateLabel', 'leaderName', 'leaderTitle', 'capital', 'description', 'payload', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(scenarioId) && isVerifiedOwner(userId);
+      }
+
+      // History Learning Progress & Certificate Standing
+      match /learning/{progressId} {
+        allow get: if isValidId(userId) && isValidId(progressId) && progressId == 'progress' && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId) && isValidId(progressId) && progressId == 'progress'
+          && isVerifiedOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidLearningProgress(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(progressId) && progressId == 'progress'
+          && isVerifiedOwner(userId)
+          && isValidLearningProgress(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'score', 'totalAnswered', 'bestPct', 'answeredIds', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+    }
+  }
+}

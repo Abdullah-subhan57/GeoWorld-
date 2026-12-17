@@ -1,0 +1,6 @@
+{
+  "name": "IMPERIA: GLOBAL STRATEGY & DIPLOMACY",
+  "description": "Global historical grand strategy and civilization simulation built around real-world geography, 3D Earth globe, 2D strategic map layers, and satellite reconnaissance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
